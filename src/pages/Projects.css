@@ -1,0 +1,24 @@
+.projects-container {
+padding: 2rem;
+text-align: center;
+}
+.projects-nav {
+margin: 2rem 0;
+}
+.projects-nav a {
+margin: 0 1rem;
+padding: 0.5rem 1rem;
+text-decoration: none;
+color: var(--text-color);
+border-radius: 5px;
+transition: background-color 0.3s ease;
+}
+.projects-nav a.active {
+background: var(--gradient-text);
+color: white;
+}
+.projects-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 2rem;
+}

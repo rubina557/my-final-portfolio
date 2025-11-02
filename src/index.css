@@ -1,0 +1,38 @@
+:root {
+  --zinc-primary: #316788;
+  --zinc-secondary: #cee1ed;
+  --zinc-dark: #1a365d;
+  --zinc-light: #e6f2f8;
+  --zinc-accent: #4a7fa0;
+  --zinc-text: #2d3748;
+  --zinc-text-light: #718096;
+  --zinc-bg: #f7fafc;
+  --zinc-border: #cbd5e0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.gradient-text {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.button {
+  background: var(--gradient-text);
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.button:hover {
+  transform: scale(1.05);
+}

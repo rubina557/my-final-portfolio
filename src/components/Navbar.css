@@ -1,0 +1,360 @@
+/* General Navbar Container */
+.navbar {
+  position: fixed;
+  top: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: auto;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 0 2rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Navbar States */
+.navbar--visible {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.navbar--hidden {
+  transform: translateX(-50%) translateY(-150%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* The white, pill-shaped bar */
+.navbar-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0 1.5rem;
+  background-color: #ffffff;
+  border-radius: 50px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+  height: 75px;
+  position: relative;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(49, 103, 136, 0.1);
+}
+
+.navbar-links li {
+  display: flex;
+  align-items: center;
+}
+
+/* Individual Navigation Link */
+.navbar-links a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 85px;
+  height: 100%;
+  text-decoration: none;
+  color: #666;
+  transition: color 0.3s ease;
+}
+
+.navbar-links a:hover {
+  color: var(--zinc-text);
+}
+
+/* Icon Container */
+.navbar-links .icon-container {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  z-index: 3;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Icon Styling - DEFAULT STATE */
+.navbar-links a svg {
+  width: 100%;
+  height: 100%;
+  stroke: #666;
+  transition: all 0.3s ease;
+}
+
+.navbar-links a:hover svg {
+  stroke: var(--zinc-text);
+  transform: scale(1.1);
+}
+
+/* Text Styling - DEFAULT STATE */
+.navbar-links a span {
+  position: absolute;
+  font-size: 0.8rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 3;
+  color: #666;
+}
+
+/* --- ACTIVE STATE STYLES --- */
+
+/* Navbar dip styling */
+.navbar-dip {
+  position: absolute;
+  top: -35px;
+  left: var(--active-link-left, 50%);
+  transform: translateX(-50%);
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--zinc-primary), var(--zinc-accent));
+  border-radius: 50%;
+  z-index: 2;
+  box-shadow: 
+    0 6px 20px rgba(49, 103, 136, 0.4),
+    0 2px 8px rgba(49, 103, 136, 0.3);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  pointer-events: none;
+  border: 3px solid rgba(206, 225, 237, 0.3);
+}
+
+/* Active link styling */
+.navbar-links a.active {
+  color: var(--zinc-primary);
+}
+
+/* Active icon moves up */
+.navbar-links a.active .icon-container {
+  transform: translateY(-38px);
+  z-index: 4;
+}
+
+.navbar-links a.active svg {
+  stroke: #ffffff;
+  transform: scale(1.15);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+/* Active text styling */
+.navbar-links a.active span {
+  opacity: 1;
+  color: var(--zinc-primary);
+  transform: translateY(8px);
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Profile Section */
+.navbar-profile {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 50px;
+  padding: 0.5rem 1rem 0.5rem 0.5rem;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  height: 60px;
+  transition: all 0.3s ease;
+  border: 1px solid var(--zinc-border);
+}
+
+.profile-pic {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 0.75rem;
+  border: 3px solid var(--zinc-secondary);
+  transition: all 0.3s ease;
+}
+
+.profile-name {
+  font-weight: 600;
+  color: var(--zinc-text);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+/* Social Links Section */
+.navbar-social {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 50px;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+  height: 60px;
+  gap: 1rem;
+  z-index: 1001;
+  border: 1px solid var(--zinc-border);
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: var(--zinc-light);
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: var(--zinc-text-light);
+  z-index: 1002;
+}
+
+.social-link:hover {
+  background: var(--zinc-primary);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(49, 103, 136, 0.3);
+}
+
+.social-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Fix social links color */
+.navbar-social .social-link { 
+  color: var(--zinc-text-light) !important; 
+}
+.navbar-social .social-link:hover { 
+  color: #ffffff !important; 
+}
+.navbar-social .social-link svg { 
+  stroke: var(--zinc-text-light) !important; 
+}
+.navbar-social .social-link:hover svg { 
+  stroke: #ffffff !important; 
+}
+
+/* Smooth transitions for all states */
+.navbar-links a {
+  transition: all 0.3s ease;
+}
+
+.navbar-links a.active {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Animation for the bubble */
+@keyframes pop-up {
+  0% {
+    transform: translateX(-50%) scale(0.7);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-50%) scale(1.05);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Add a subtle pulse animation to active state */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 
+      0 6px 20px rgba(49, 103, 136, 0.4),
+      0 2px 8px rgba(49, 103, 136, 0.3);
+  }
+  50% {
+    box-shadow: 
+      0 8px 25px rgba(49, 103, 136, 0.5),
+      0 3px 12px rgba(49, 103, 136, 0.4);
+  }
+}
+
+.navbar-dip {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .navbar {
+    gap: 1rem;
+    padding: 0 1rem;
+  }
+  
+  .navbar-social {
+    padding: 0.75rem 1rem;
+    gap: 0.75rem;
+  }
+  
+  .social-link {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    top: 1.5rem;
+    width: 90%;
+  }
+  
+  .navbar-links {
+    padding: 0 1rem;
+    height: 70px;
+    order: 2;
+  }
+  
+  .navbar-links a {
+    width: 70px;
+  }
+  
+  .navbar-dip {
+    width: 55px;
+    height: 55px;
+    top: -30px;
+  }
+  
+  .navbar-links a.active .icon-container {
+    transform: translateY(-35px);
+  }
+  
+  .navbar-links a span {
+    font-size: 0.75rem;
+  }
+  
+  .navbar-links a.active span {
+    transform: translateY(6px);
+  }
+  
+  .navbar-profile {
+    order: 1;
+    height: 55px;
+  }
+  
+  .navbar-social {
+    order: 3;
+    height: 55px;
+  }
+}
+
+/* Ensure proper click area */
+.navbar-links a::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 70px;
+  opacity: 0;
+  z-index: 1;
+}
+
+/* Loading state */
+.navbar-links.loading .navbar-dip {
+  animation: none;
+  opacity: 0.7;
+}
