@@ -1,89 +1,134 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import './Home.css';
+import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
+import profilePic from "../assets/images/my-pic.jpg";
+import recipeFinderImage from "../assets/images/recipe-finder.png";
+import movieDiscoveryImage from "../assets/images/movie.png";
+import restaurantWebsiteImage from "../assets/images/delish.png";
+import "./Home.css";
 
 const Home = () => {
-  const technologies = [
-    { name: 'React', icon: '⚛️' },
-    { name: 'JavaScript', icon: '🟨' },
-    { name: 'TypeScript', icon: '🔷' },
-    { name: 'HTML5', icon: '🌐' },
-    { name: 'CSS3', icon: '🎨' },
-    { name: 'Node.js', icon: '📦' },
-    { name: 'Python', icon: '🐍' },
-    { name: 'Git', icon: '📚' },
-    { name: 'MongoDB', icon: '🍃' },
-    { name: 'Firebase', icon: '🔥' },
-    { name: 'AWS', icon: '☁️' },
-    { name: 'Docker', icon: '🐳' }
+  const [currentRole, setCurrentRole] = useState("Web Developer");
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      
+      setCurrentRole((prev) => {
+  if (prev === "Web Developer") return "Aspiring Data Scientist";
+  if (prev === "Aspiring Data Scientist") return "Computer Science Student";
+  return "Web Developer";
+});
+
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const portfolioItems = [
+    {
+      name: "Recipe Finder App",
+      summary:
+        "Discover recipes based on ingredients with modern search and filtering capabilities. Built with React and integrated with a recipe API.",
+      technologies: ["React", "JavaScript", "API", "Tailwind CSS"],
+      preview: recipeFinderImage,
+      liveUrl: "https://recipe-finder-app-rust.vercel.app/",
+      sourceUrl: "https://github.com/rubina557/recipe-finder-app",
+    },
+    {
+      name: "Movie Discovery Platform",
+      summary:
+        "Browse trending movies with detailed information and search functionality. Features responsive design and real-time data.",
+      technologies: ["React", "JavaScript", "Movie API", "Responsive"],
+      preview: movieDiscoveryImage,
+      liveUrl: "https://cinescope-movie-site.vercel.app/",
+      sourceUrl: "https://github.com/rubina557/cinescope_movie_site",
+    },
+    {
+      name: "Restaurant Website",
+      summary:
+        "Modern restaurant website with menu display and online reservation system. Focus on user experience and mobile optimization.",
+      technologies: ["React", "JavaScript", "UI/UX", "Tailwind CSS"],
+      preview: restaurantWebsiteImage,
+      liveUrl: "https://restaurant-delish.vercel.app/",
+      sourceUrl: "https://github.com/Owais-dev55/Restaurant-Clone",
+    },
   ];
 
-  const featuredProjects = [
+  const techStack = [
     {
-      title: 'E-Commerce Platform',
-      description: 'A full-stack e-commerce solution with React, Node.js, and MongoDB',
-      tags: ['React', 'Node.js', 'MongoDB', 'Stripe'],
-      icon: '🛒'
+      name: "HTML5",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
     },
     {
-      title: 'AI Chat Application',
-      description: 'Real-time chat application with AI-powered responses and analytics',
-      tags: ['React', 'Socket.io', 'OpenAI', 'Express'],
-      icon: '🤖'
+      name: "CSS3",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
     },
     {
-      title: 'Portfolio Website',
-      description: 'Modern responsive portfolio with animations and dark mode',
-      tags: ['React', 'Framer Motion', 'CSS3', 'Responsive'],
-      icon: '💼'
-    }
+      name: "JavaScript",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+    },
+    {
+      name: "React",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+    },
+    {
+      name: "Node.js",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+    },
+    {
+      name: "Python",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+    },
+    {
+      name: "MongoDB",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+    },
+    {
+      name: "Git",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+    },
+    {
+      name: "GitHub",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+    },
+    {
+      name: "VS Code",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
+    },
+    {
+      name: "Figma",
+      icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
+    },
+    { name: "Tailwind CSS", icon: "https://skillicons.dev/icons?i=tailwind" },
   ];
 
-  const services = [
-    {
-      title: 'Frontend Development',
-      description: 'Creating responsive and interactive user interfaces with modern frameworks',
-      icon: '💻'
-    },
-    {
-      title: 'UI/UX Design',
-      description: 'Designing intuitive and beautiful user experiences that engage and convert',
-      icon: '🎨'
-    },
-    {
-      title: 'AI Integration',
-      description: 'Implementing AI and machine learning features into web applications',
-      icon: '🤖'
-    }
-  ];
-
-  // Create particles for background
-  const particles = Array.from({ length: 30 }, (_, i) => ({
-    id: i,
-    left: `${Math.random() * 100}%`,
-    delay: Math.random() * 6,
-    duration: 4 + Math.random() * 4
-  }));
-
-  // Container variants for staggered animations
-  const containerVariants = {
+  const containerAnimation = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
       transition: {
-        delayChildren: 0.3,
-        staggerChildren: 0.2
-      }
-    }
+        delayChildren: 0.2,
+        staggerChildren: 0.1,
+      },
+    },
   };
 
-  const itemVariants = {
-    hidden: { y: 20, opacity: 0 },
+  const slideInAnimation = {
+    hidden: {
+      x: -100,
+      opacity: 0,
+      rotateY: 90,
+    },
     visible: {
-      y: 0,
-      opacity: 1
-    }
+      x: 0,
+      opacity: 1,
+      rotateY: 0,
+      transition: {
+        type: "spring",
+        stiffness: 120,
+        damping: 12,
+      },
+    },
   };
 
   return (
@@ -94,367 +139,250 @@ const Home = () => {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.8 }}
     >
-      {/* Animated Background Elements */}
-      <div className="background-elements">
-        <div className="floating-shape shape-1"></div>
-        <div className="floating-shape shape-2"></div>
-        <div className="floating-shape shape-3"></div>
-        <div className="floating-shape shape-4"></div>
-        <div className="floating-shape shape-5"></div>
-        <div className="floating-shape shape-6"></div>
-      </div>
-
-      {/* Floating Tech Icons */}
-      <div className="tech-icons">
-        <div className="tech-icon icon-1">⚛️</div>
-        <div className="tech-icon icon-2">🎨</div>
-        <div className="tech-icon icon-3">🚀</div>
-        <div className="tech-icon icon-4">💻</div>
-        <div className="tech-icon icon-5">🤖</div>
-        <div className="tech-icon icon-6">🔧</div>
-      </div>
-
-      {/* Particle Effects */}
-      <div className="particles-container">
-        {particles.map(particle => (
-          <div
-            key={particle.id}
-            className="particle"
-            style={{
-              left: particle.left,
-              animationDelay: `${particle.delay}s`,
-              animationDuration: `${particle.duration}s`
-            }}
-          />
-        ))}
+      {/* Hero Background */}
+      <div className="hero-background">
+        <div className="hero-gradient-overlay"></div>
+        <div className="hero-animated-grid"></div>
+        <div className="hero-pulse-circle"></div>
       </div>
 
       {/* Hero Section */}
-      <motion.section 
-        className="hero-section"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1, delay: 0.2 }}
-      >
-        {/* Bubbles for Hero Section */}
-        <div className="bubble-container">
-          <div className="bubble bubble-1"></div>
-          <div className="bubble bubble-2"></div>
-          <div className="bubble bubble-3"></div>
-          <div className="bubble bubble-4"></div>
-          <div className="bubble bubble-5"></div>
-          <div className="bubble bubble-6"></div>
-        </div>
-
-        <motion.h1 
-          className="hero-title gradient-text"
-          initial={{ scale: 0.5, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ 
-            type: "spring", 
-            stiffness: 100, 
-            damping: 10,
-            delay: 0.5
-          }}
-        >
-          Your Name
-        </motion.h1>
-
-        <motion.h2 
-          className="hero-subtitle"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1, duration: 0.8 }}
-        >
-          Frontend Developer & AI Enthusiast
-        </motion.h2>
-
-        <motion.p 
-          className="hero-description"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.2, duration: 0.8 }}
-        >
-          I create beautiful and functional websites while exploring the fascinating world of artificial intelligence and machine learning.
-        </motion.p>
-
-        <Link to="/projects">
-          <motion.button 
-            className="cta-button pulse"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.5, duration: 0.8 }}
-          >
-            Explore My Work
-          </motion.button>
-        </Link>
-
-        {/* Scroll Indicator */}
-        <motion.div 
-          className="scroll-indicator"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2 }}
-        >
-          <div className="scroll-arrow"></div>
-          <div className="scroll-text">Scroll Down</div>
-        </motion.div>
-      </motion.section>
-
-      {/* About Preview Section */}
-      <section className="section about-preview">
-        <div className="bubble-container">
-          <div className="bubble bubble-1"></div>
-          <div className="bubble bubble-2"></div>
-          <div className="bubble bubble-3"></div>
-        </div>
-        <div className="container">
-          <motion.h2 
-            className="section-title"
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-          >
-            About Me
-          </motion.h2>
-          <div className="about-content">
-            <motion.div 
-              className="about-text"
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              <h3>Turning Ideas into Digital Reality</h3>
-              <p>
-                I'm a passionate frontend developer with expertise in creating modern, 
-                responsive web applications. With a strong foundation in React and 
-                JavaScript, I bring ideas to life through clean code and intuitive design.
-              </p>
-              <p>
-                My journey in AI and machine learning allows me to integrate smart 
-                features into web applications, creating more intelligent and 
-                personalized user experiences.
-              </p>
-              <motion.div 
-                className="about-stats"
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
+      <div className="hero-section">
+        <div className="hero-content-wrapper">
+          <div className="hero-main-content">
+            <div className="hero-text-content">
+              {/* Animated Role Badge */}
+              <motion.div
+                className="hero-badge"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6 }}
               >
-                <motion.div className="stat" variants={itemVariants}>
-                  <span className="stat-number">50+</span>
-                  <span className="stat-label">Projects Completed</span>
-                </motion.div>
-                <motion.div className="stat" variants={itemVariants}>
-                  <span className="stat-number">3+</span>
-                  <span className="stat-label">Years Experience</span>
-                </motion.div>
-                <motion.div className="stat" variants={itemVariants}>
-                  <span className="stat-number">100%</span>
-                  <span className="stat-label">Client Satisfaction</span>
-                </motion.div>
+                <span>{currentRole}</span>
               </motion.div>
-            </motion.div>
-            <motion.div 
-              className="about-image"
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              viewport={{ once: true }}
-            >
-              <div style={{ 
-                width: '100%', 
-                height: '400px', 
-                background: 'linear-gradient(135deg, #316788, #4a7fa0)', 
-                borderRadius: '15px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: 'white',
-                fontSize: '1.5rem',
-                position: 'relative',
-                overflow: 'hidden'
-              }}>
-                Your Photo/Illustration
-                <div className="bubble-container">
-                  <div className="bubble bubble-4"></div>
-                  <div className="bubble bubble-5"></div>
-                </div>
+
+              <h1 className="hero-title">Rubina Nazeer</h1>
+
+              <p className="hero-subtitle">
+                I'm a passionate <span className="highlight">developer</span>{" "}
+                specializing in creating beautiful, functional, and user-centric
+                digital solutions. With a focus on
+                <span className="highlight"> clean code</span> and{" "}
+                <span className="highlight">intuitive design</span>, I bring
+                ideas to life.
+              </p>
+
+              {/* Three Buttons in One Line */}
+              <div className="hero-actions">
+                <Link to="/contact" className="hero-primary-btn">
+                  Get In Touch
+                  <span className="btn-arrow">→</span>
+                </Link>
+                <Link to="/projects" className="hero-secondary-btn">
+                  View Projects
+                  <span className="btn-arrow">→</span>
+                </Link>
+                <a
+                  href="/Rubina-Nazeer.pdf"
+                  className="hero-resume-btn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View My Resume
+                  <span className="btn-arrow">→</span>
+                </a>
               </div>
-            </motion.div>
+            </div>
+
+            <div className="hero-image-container">
+              <div className="hero-image-frame">
+                <div className="hero-image-glow"></div>
+                <img
+                  src={profilePic}
+                  alt="Rubina Nazeer"
+                  className="hero-profile-image"
+                />
+              </div>
+            </div>
           </div>
         </div>
-      </section>
+      </div>
 
       {/* Technologies Section */}
-      <section className="section technologies">
-        <div className="bubble-container">
-          <div className="bubble bubble-1"></div>
-          <div className="bubble bubble-2"></div>
-          <div className="bubble bubble-3"></div>
-          <div className="bubble bubble-4"></div>
-        </div>
-        <div className="container">
-          <motion.h2 
-            className="section-title"
+      <section className="tech-showcase" id="technologies">
+        <div className="showcase-container">
+          <motion.div
+            className="showcase-header"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            Technologies & Skills
-          </motion.h2>
-          <motion.div 
-            className="tech-grid"
-            variants={containerVariants}
+            <h2 className="showcase-title">Tech Stack</h2>
+            <p className="showcase-subtitle">
+              Technologies I work with to bring ideas to life
+            </p>
+          </motion.div>
+
+          <motion.div
+            className="tech-scroll-container"
+            variants={containerAnimation}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
           >
-            {technologies.map((tech, index) => (
-              <motion.div
-                key={tech.name}
-                className="tech-card"
-                variants={itemVariants}
-                whileHover={{ scale: 1.05 }}
-              >
-                <span className="tech-icon">{tech.icon}</span>
-                <span className="tech-name">{tech.name}</span>
-              </motion.div>
-            ))}
+            <div className="tech-scroll-track">
+              {techStack.map((tech, index) => (
+                <motion.div
+                  key={tech.name}
+                  className="tech-scroll-item"
+                  variants={slideInAnimation}
+                  whileHover={{
+                    scale: 1.2,
+                    y: -15,
+                    rotateZ: 5,
+                    transition: { type: "spring", stiffness: 400 },
+                  }}
+                  whileTap={{ scale: 0.9 }}
+                >
+                  <div className="tech-scroll-icon">
+                    <img
+                      src={tech.icon}
+                      alt={tech.name}
+                      className="tech-scroll-img"
+                    />
+                  </div>
+                  <span className="tech-scroll-name">{tech.name}</span>
+                </motion.div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Featured Projects Section */}
-      <section className="section featured-projects">
-        <div className="bubble-container">
-          <div className="bubble bubble-1"></div>
-          <div className="bubble bubble-2"></div>
-        </div>
-        <div className="container">
-          <motion.h2 
-            className="section-title"
+      {/* Portfolio Display Section */}
+      <section className="portfolio-display" id="portfolio">
+        <div className="display-wrapper">
+          <motion.div
+            className="display-header"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            Featured Projects
-          </motion.h2>
-          <motion.div 
-            className="projects-grid"
-            variants={containerVariants}
+            <h2 className="display-heading">My Creative Work</h2>
+            <p className="display-text">
+              Explore some of my recent projects that demonstrate my expertise
+              in web development and design
+            </p>
+          </motion.div>
+
+          <motion.div
+            className="portfolio-grid"
+            variants={containerAnimation}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
           >
-            {featuredProjects.map((project, index) => (
+            {portfolioItems.map((item, index) => (
               <motion.div
-                key={project.title}
-                className="project-card"
-                variants={itemVariants}
+                key={item.name}
+                className="portfolio-item"
+                variants={slideInAnimation}
                 whileHover={{ y: -10 }}
+                transition={{ type: "spring", stiffness: 300 }}
               >
-                <div className="project-image">
-                  {project.icon}
+                <div className="item-visual">
+                  <img
+                    src={item.preview}
+                    alt={item.name}
+                    className="item-image"
+                  />
+                  <div className="item-hover">
+                    <div className="item-actions">
+                      <a
+                        href={item.liveUrl}
+                        className="action-btn primary-action"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Live Demo
+                      </a>
+                      <a
+                        href={item.sourceUrl}
+                        className="action-btn secondary-action"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Source Code
+                      </a>
+                    </div>
+                  </div>
                 </div>
-                <div className="project-content">
-                  <h3 className="project-title">{project.title}</h3>
-                  <p className="project-description">{project.description}</p>
-                  <div className="project-tags">
-                    {project.tags.map(tag => (
-                      <span key={tag} className="project-tag">{tag}</span>
+
+                <div className="item-details">
+                  <h3 className="item-title">{item.name}</h3>
+                  <p className="item-summary">{item.summary}</p>
+
+                  <div className="item-tech">
+                    {item.technologies.map((tech) => (
+                      <span key={tech} className="tech-badge">
+                        {tech}
+                      </span>
                     ))}
                   </div>
-                  <Link to="/projects" className="project-link">
-                    View Project →
-                  </Link>
                 </div>
               </motion.div>
             ))}
           </motion.div>
-        </div>
-      </section>
 
-      {/* Services Section */}
-      <section className="section services">
-        <div className="bubble-container">
-          <div className="bubble bubble-1"></div>
-          <div className="bubble bubble-2"></div>
-          <div className="bubble bubble-3"></div>
-          <div className="bubble bubble-4"></div>
-        </div>
-        <div className="container">
-          <motion.h2 
-            className="section-title"
-            initial={{ opacity: 0, y: 30 }}
+          <motion.div
+            className="portfolio-cta"
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
             viewport={{ once: true }}
           >
-            What I Do
-          </motion.h2>
-          <motion.div 
-            className="services-grid"
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            {services.map((service, index) => (
-              <motion.div
-                key={service.title}
-                className="service-card"
-                variants={itemVariants}
-                whileHover={{ y: -10 }}
-              >
-                <span className="service-icon">{service.icon}</span>
-                <h3 className="service-title">{service.title}</h3>
-                <p className="service-description">{service.description}</p>
-              </motion.div>
-            ))}
+            <Link to="/projects" className="cta-main-btn">
+              Discover More Work
+              <span className="btn-arrow">→</span>
+            </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="section cta-section">
-        <div className="bubble-container">
-          <div className="bubble bubble-1"></div>
-          <div className="bubble bubble-2"></div>
-          <div className="bubble bubble-3"></div>
-        </div>
-        <div className="container">
-          <motion.div 
-            className="cta-content"
+      {/* Contact CTA Section */}
+
+      <section className="contact-cta-section" id="contact-cta">
+        <div className="cta-container">
+          <motion.div
+            className="cta-content-wrapper"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.6 }}
             viewport={{ once: true }}
           >
-            <h2>Ready to Start Your Project?</h2>
-            <p>
-              Let's work together to bring your ideas to life. I'm always excited 
-              to take on new challenges and create something amazing.
-            </p>
-            <div className="cta-buttons">
-              <Link to="/contact" className="cta-button pulse">
-                Get In Touch
+            <motion.div
+              className="cta-card"
+              // whileHover={{ y: -5 }}
+              transition={{ type: "spring", stiffness: 300 }}
+            >
+              <div className="cta-icon-circle">
+                <div className="cta-pulse-effect"></div>
+                <span className="cta-icon">💬</span>
+              </div>
+
+              <h3 className="cta-title">Let's Work Together</h3>
+              <p className="cta-text">
+                Have a project in mind? Let's discuss how we can bring your
+                ideas to life.
+              </p>
+
+              <Link to="contact" className="cta-action-btn">
+                Start a Project
+                <span className="cta-btn-arrow">→</span>
               </Link>
-              <Link to="/projects" className="cta-button" style={{ 
-                background: 'transparent', 
-                color: '#316788', 
-                border: '2px solid #316788' 
-              }}>
-                View All Projects
-              </Link>
-            </div>
+            </motion.div>
           </motion.div>
         </div>
       </section>

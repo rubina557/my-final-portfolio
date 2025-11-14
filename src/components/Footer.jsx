@@ -73,9 +73,9 @@ const Footer = () => {
               <span className="title-badge">AI Learner</span>
               <span className="title-badge">Data Science</span>
             </div>
-            <p className="profile-description">
+            {/* <p className="profile-description">
               Passionate about creating innovative solutions and exploring the world of AI and Data Science.
-            </p>
+            </p> */}
           </div>
         </div>
 

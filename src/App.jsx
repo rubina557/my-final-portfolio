@@ -7,7 +7,7 @@ import About from './pages/About';
 import Services from './pages/Services';
 import Projects from './pages/Projects';
 import FrontendProjects from './pages/FrontendProjects';
-import AIProjects from './pages/AIProjects';
+import AIProjects from './pages/AIDataScienceProjects';
 import Contact from './pages/Contact';
 
 function App() {
