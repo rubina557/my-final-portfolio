@@ -7,7 +7,7 @@ import profilePic from "../assets/images/profile.jpg";
 const navLinks = [
   { path: "/", icon: "home", label: "Home" },
   { path: "/about", icon: "about", label: "About" },
-  { path: "/services", icon: "services", label: "Services" },
+
   { path: "/projects", icon: "projects", label: "Projects" },
   { path: "/contact", icon: "contact", label: "Contact" },
 ];

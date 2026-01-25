@@ -133,18 +133,9 @@ const AIDataScienceProjects = () => {
                   ))}
                 </div>
                 <div className="project-links">
-                  {project.liveLink !== '#' ? (
-                    <a 
-                      href={project.liveLink} 
-                      className="project-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Live Demo
-                    </a>
-                  ) : (
+                  {project.status === 'planning' || project.status === 'Coming Soon' || (project.liveLink === '#' && project.status !== 'completed') ? (
                     <span 
-                      className="project-link" 
+                      className="project-link disabled" 
                       style={{ 
                         opacity: 0.7, 
                         cursor: 'not-allowed',
@@ -153,17 +144,54 @@ const AIDataScienceProjects = () => {
                         border: '2px solid #ccc'
                       }}
                     >
+                      {project.status === 'planning' ? 'Planning Phase' : 'Coming Soon'}
+                    </span>
+                  ) : project.status === 'completed' && project.liveLink === '#' ? (
+                    <span 
+                      className="project-link"
+                      style={{ 
+                        cursor: 'default',
+                        background: 'linear-gradient(135deg, #316788, #4a7fa0)',
+                        color: 'white',
+                        border: 'none',
+                        boxShadow: '0 4px 15px rgba(49, 103, 136, 0.2)'
+                      }}
+                    >
                       Desktop App
                     </span>
+                  ) : (
+                    <a 
+                      href={project.liveLink} 
+                      className="project-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live Demo
+                    </a>
                   )}
-                  <a 
-                    href={project.githubLink} 
-                    className="project-link secondary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <span>GitHub</span>
-                  </a>
+                  
+                  {project.status === 'planning' || project.status === 'Coming Soon' || project.githubLink === '#' ? (
+                    <span 
+                      className="project-link secondary disabled"
+                      style={{ 
+                        opacity: 0.6, 
+                        cursor: 'not-allowed', 
+                        borderColor: '#ccc', 
+                        color: '#888' 
+                      }}
+                    >
+                      <span>GitHub</span>
+                    </span>
+                  ) : (
+                    <a 
+                      href={project.githubLink} 
+                      className="project-link secondary"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>GitHub</span>
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>

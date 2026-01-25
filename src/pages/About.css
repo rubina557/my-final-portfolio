@@ -26,6 +26,7 @@
   padding: 4rem 0;
   position: relative;
   overflow: hidden;
+  margin-top: 1.8rem;
 }
 
 .about-bubbles {
@@ -108,10 +109,14 @@
 }
 
 .hero-subtitle {
-  font-size: 1.3rem;
-  color: #cee1ed;
+  font-size: 1.1rem;
+  color: #cee1ed !important; /* Forced light blue for dark background */
   margin-bottom: 2rem;
   line-height: 1.6;
+  opacity: 0.9 !important;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .hero-ornament {
@@ -794,6 +799,10 @@
 }
 
 @media (max-width: 768px) {
+  .about-hero {
+    margin-top: 1rem;
+  }
+
   .about-page {
     padding-top: 90px;
   }

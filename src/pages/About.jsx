@@ -217,9 +217,7 @@ const About = () => {
                         </div>
                         <div className="skill-info">
                           <h4>{skill.name}</h4>
-                          <span className="skill-percentage">
-                            {skill.level}%
-                          </span>
+
                         </div>
                       </div>
                       <div className="skill-progress">

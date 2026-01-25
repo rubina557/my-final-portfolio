@@ -141,22 +141,46 @@ const FrontendProjects = () => {
                   ))}
                 </div>
                 <div className="project-links">
-                  <a 
-                    href={project.liveLink} 
-                    className="project-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Live Demo
-                  </a>
-                  <a 
-                    href={project.githubLink} 
-                    className="project-link secondary"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    GitHub
-                  </a>
+                  {project.status === 'Coming Soon' ? (
+                       <span className="project-link disabled" style={{ 
+                         opacity: 0.7, 
+                         cursor: 'not-allowed', 
+                         background: '#e0e0e0',
+                         color: '#666',
+                         border: '2px solid #ccc'
+                       }}>
+                         Coming Soon
+                       </span>
+                  ) : (
+                      <a 
+                        href={project.liveLink} 
+                        className="project-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Live Demo
+                      </a>
+                  )}
+                  
+                  {project.status === 'Coming Soon' ? (
+                      <span className="project-link secondary disabled" style={{ 
+                        opacity: 0.6, 
+                        cursor: 'not-allowed', 
+                        borderColor: '#ccc', 
+                        color: '#888' 
+                      }}>
+                        GitHub
+                      </span>
+                  ) : (
+                      <a 
+                        href={project.githubLink} 
+                        className="project-link secondary"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        GitHub
+                      </a>
+                  )}
                 </div>
               </div>
             </motion.div>

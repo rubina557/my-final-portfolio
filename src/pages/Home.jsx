@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import profilePic from "../assets/images/my-pic.jpg";
+import resumePDF from "../assets/Rubina-Nazeer.pdf";
 import recipeFinderImage from "../assets/images/recipe-finder.png";
 import movieDiscoveryImage from "../assets/images/movie.png";
 import restaurantWebsiteImage from "../assets/images/delish.png";
@@ -12,13 +13,12 @@ const Home = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      
       setCurrentRole((prev) => {
-  if (prev === "Web Developer") return "Aspiring Data Scientist";
-  if (prev === "Aspiring Data Scientist") return "Computer Science Student";
-  return "Web Developer";
-});
-
+        if (prev === "Web Developer") return "Aspiring Data Scientist";
+        if (prev === "Aspiring Data Scientist")
+          return "Computer Science Student";
+        return "Web Developer";
+      });
     }, 2000);
 
     return () => clearInterval(interval);
@@ -164,12 +164,10 @@ const Home = () => {
               <h1 className="hero-title">Rubina Nazeer</h1>
 
               <p className="hero-subtitle">
-                I'm a passionate <span className="highlight">developer</span>{" "}
-                specializing in creating beautiful, functional, and user-centric
-                digital solutions. With a focus on
-                <span className="highlight"> clean code</span> and{" "}
-                <span className="highlight">intuitive design</span>, I bring
-                ideas to life.
+                I'm a passionate <span className="hero-highlight">developer</span>{" "}
+                crafting intelligent, beautiful, and user-centric digital experiences. 
+                With a focus on <span className="hero-highlight">clean code</span> and{" "}
+                <span className="hero-highlight">intuitive design</span>, I transform complex ideas into reality.
               </p>
 
               {/* Three Buttons in One Line */}
@@ -183,7 +181,7 @@ const Home = () => {
                   <span className="btn-arrow">→</span>
                 </Link>
                 <a
-                  href="/Rubina-Nazeer.pdf"
+                  href={resumePDF}
                   className="hero-resume-btn"
                   target="_blank"
                   rel="noopener noreferrer"
@@ -232,9 +230,9 @@ const Home = () => {
             viewport={{ once: true }}
           >
             <div className="tech-scroll-track">
-              {techStack.map((tech, index) => (
+              {[...techStack, ...techStack].map((tech, index) => (
                 <motion.div
-                  key={tech.name}
+                  key={`${tech.name}-${index}`}
                   className="tech-scroll-item"
                   variants={slideInAnimation}
                   whileHover={{
