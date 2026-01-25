@@ -146,7 +146,7 @@ const Footer = () => {
         <div className="footer-bottom-content">
           <p>&copy; {currentYear} Rubina Nazeer. All rights reserved.</p>
           <div className="footer-credits">
-            <span>Made with ❤️ and ☕</span>
+            <span>Made with ❤️</span>
           </div>
         </div>
         <div className="floating-shapes">
