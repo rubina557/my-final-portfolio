@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 // Import project images
-import studentDBImg from '../assets/images/home-page.png';
+import studentDBImg from '../assets/images/project-home.png';
 
 
 const AIDataScienceProjects = () => {
