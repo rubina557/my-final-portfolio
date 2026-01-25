@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 // Import project images
 import studentDBImg from '../assets/images/home-page.png';
 
+
 const AIDataScienceProjects = () => {
   const aiProjects = [
     {
