@@ -231,7 +231,7 @@ const Navbar = () => {
           {socialIcons.github}
         </a>
         <a
-          href="https://facebook.com"
+          href="https://www.facebook.com/profile.php?id=61587332481516"
           className="social-link"
           target="_blank"
           rel="noopener noreferrer"
